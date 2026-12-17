@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ed" />
+    <title>宝石花园 · 消消乐</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="game-logic.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="宝石花园首页">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>
+            <span class="brand-name">GEM GARDEN</span>
+            <span class="brand-caption">宝石花园</span>
+          </span>
+        </a>
+        <div class="level-pill"><span class="level-dot"></span> 第 01 关</div>
+      </header>
+
+      <section class="game-layout" aria-label="宝石消消乐">
+        <div class="game-column">
+          <div class="intro">
+            <p class="eyebrow">A LITTLE MOMENT OF JOY</p>
+            <h1>收集闪耀，<span>点亮花园。</span></h1>
+            <p class="intro-copy">交换相邻宝石，连成三个或更多，完成本关目标吧。</p>
+          </div>
+
+          <section class="game-card" aria-label="游戏区域">
+            <div class="scoreboard">
+              <div class="score-block">
+                <span class="stat-label">当前得分</span>
+                <strong id="score" class="score-value" aria-live="polite">0</strong>
+              </div>
+              <div class="score-divider"></div>
+              <div class="goal-block">
+                <span class="stat-label">关卡目标</span>
+                <div class="goal-value"><span aria-hidden="true">✦</span> <strong id="goal">1,200</strong></div>
+              </div>
+              <div class="moves-block">
+                <span class="stat-label">剩余步数</span>
+                <strong id="moves" class="moves-value">25</strong>
+              </div>
+            </div>
+
+            <div class="progress-track" role="progressbar" aria-label="关卡进度" aria-valuemin="0" aria-valuemax="1200" aria-valuenow="0">
+              <div id="progress" class="progress-fill"></div>
+            </div>
+
+            <div class="board-frame">
+              <div id="board" class="board" role="group" aria-label="8 行 8 列宝石棋盘"></div>
+              <div id="board-message" class="board-message" aria-live="polite"></div>
+            </div>
+
+            <div class="game-footer">
+              <span class="tip-icon" aria-hidden="true">✧</span>
+              <span>小提示：一次消除越多，收获的分数越高</span>
+              <span id="combo" class="combo-label" aria-live="polite"></span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-panel">
+          <section class="mission-card">
+            <div class="card-heading">
+              <span class="heading-icon" aria-hidden="true">☼</span>
+              <div>
+                <p class="eyebrow">TODAY'S MISSION</p>
+                <h2>花园小任务</h2>
+              </div>
+            </div>
+            <p class="mission-copy">收集闪耀的宝石，唤醒沉睡中的花园。</p>
+            <div class="mission-progress">
+              <div class="mission-progress-copy">
+                <span>本关进度</span>
+                <strong id="mission-percent">0%</strong>
+              </div>
+              <div class="progress-track mission-track">
+                <div id="mission-progress" class="progress-fill"></div>
+              </div>
+            </div>
+            <div class="reward-row">
+              <span class="reward-icon" aria-hidden="true">🌷</span>
+              <span>完成关卡，收获花园徽章</span>
+              <span class="reward-sparkle" aria-hidden="true">✦</span>
+            </div>
+          </section>
+
+          <section class="controls-card">
+            <p class="eyebrow">MAKE A MOVE</p>
+            <h2>准备好了吗？</h2>
+            <p class="controls-copy">找到相邻的宝石，交换位置来创造连击。</p>
+            <button id="hint-button" class="button button-secondary" type="button">
+              <span aria-hidden="true">✧</span> 给我一点提示
+            </button>
+            <button id="restart-button" class="button button-primary" type="button">
+              <span aria-hidden="true">↻</span> 重新开始
+            </button>
+          </section>
+
+          <p class="side-note"><span aria-hidden="true">♡</span> 慢慢来，享受每一次闪耀。</p>
+        </aside>
+      </section>
+      <footer class="page-footer">TAKE A BREATH · MAKE SOMETHING SPARKLE</footer>
+    </main>
+
+    <div id="result-overlay" class="overlay" hidden>
+      <section class="result-dialog" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div id="result-icon" class="result-icon" aria-hidden="true">🌷</div>
+        <p id="result-kicker" class="eyebrow">GARDEN IN BLOOM</p>
+        <h2 id="result-title">花园亮起来了！</h2>
+        <p id="result-copy" class="result-copy"></p>
+        <button id="play-again-button" class="button button-primary" type="button">再玩一次 <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </body>
+</html>
